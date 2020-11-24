@@ -14,7 +14,7 @@ using DbRepo;
 //Create a new context
 MyDbContext context = new MyDbContext();
 //Get repo from context
-DbRepo userRepo = context.GetRepo<User>();
+DbRepo<User> userRepo = context.GetRepo<User>();
 ```
 In this example we show the instantiation of your EF database context, and how to get a repo for a class of `User`
 
