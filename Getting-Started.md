@@ -14,7 +14,7 @@ using DbRepo;
 //Create a new context
 MyDbContext context = new MyDbContext();
 //Get repo from context
-DbRepo userRepo= context.GetRepo<User>();
+DbRepo userRepo = context.GetRepo<User>();
 ```
 In this example we show the instantiation of your EF database context, and how to get a repo for a class of `User`
 
@@ -35,5 +35,15 @@ User newUser = new User {
 await userRepo.InsertOneAsync(newUser).ConfigureAwait(false);
 ```
 
+## Getting an entry
+In this example we will show you how to use our method of getting entries using a DbRepo
 
-
+```cs
+using DbRepo
+...
+DbRepo userRepo = context.GetRepo<User>();
+//Get the user
+User firstDbRepoUser = await UserRepo.FindOneAsync(new { Id = 123 }).ConfigureAwait(false);
+//Should be the User we inserted above.
+```
+Instead of a typical Linq query we use an object to search for entries within the database, so in this example you create a new object with a property of Id set to the Id that you wish to look for in the database, you can do this with any parameter that is in the class.
