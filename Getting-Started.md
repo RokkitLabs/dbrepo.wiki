@@ -24,7 +24,7 @@ Following on from the example above, we will be inserting a user into our databa
 ```cs
 using DbRepo;
 ...
-DbRepo userRepo = context.GetRepo<User>();
+DbRepo<User> userRepo = context.GetRepo<User>();
 
 //Create a new user
 User newUser = new User {
@@ -41,7 +41,7 @@ In this example we will show you how to use our method of getting entries using 
 ```cs
 using DbRepo
 ...
-DbRepo userRepo = context.GetRepo<User>();
+DbRepo<User> userRepo = context.GetRepo<User>();
 //Get the user
 User firstDbRepoUser = await UserRepo.FindOneAsync(new { Id = 123 }).ConfigureAwait(false);
 //Should be the User we inserted above.
